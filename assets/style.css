@@ -120,6 +120,7 @@ h3{font-size:1.15rem;letter-spacing:-.01em}
 .price{font-weight:800}
 .product-action{align-self:flex-start;font-size:.92rem}
 .product-extra[data-collapsed]{display:none}
+.news-all{display:none}
 
 /* 3. Calendrier (fond noir : le rendez-vous) */
 .events-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);align-items:start}
@@ -361,10 +362,30 @@ h3{font-size:1.15rem;letter-spacing:-.01em}
   .hero h1{font-size:1.3rem}
   .section-head{flex-wrap:wrap;align-items:flex-start}
   .news-empty{flex-direction:column;align-items:flex-start}
-  .news-list.has-products{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;gap:14px;margin-inline:-18px;padding:0 18px 6px;scrollbar-width:none}
-  .news-list::-webkit-scrollbar{display:none}
-  .news-list .product{flex:0 0 72%;scroll-snap-align:start}
+  /* Règle de lecture téléphone : 6 articles au plus, 3 visibles, un seul glissement pour les 3 suivants. */
+  .news-list.has-products,.release-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;gap:10px;margin-inline:-18px;padding:0 18px 6px;scrollbar-width:none}
+  .news-list::-webkit-scrollbar,.release-row::-webkit-scrollbar{display:none}
+  .news-list .product,.release{flex:0 0 calc((100vw - 56px) / 3);scroll-snap-align:none}
+  .news-list .product:nth-child(3n+1),.release:nth-child(3n+1){scroll-snap-align:start}
+  .news-list .product:nth-child(n+7),.release:nth-child(n+7){display:none}
   .news-list .product-extra[data-collapsed]{display:flex}
+  .news-list .product-extra[data-collapsed]:nth-child(n+7){display:none}
+  .product-meta{font-size:.68rem;gap:0 6px}
+  .product-meta{flex-direction:column}
+  .product-meta span+span::before{content:none}
+  .product h3,.release h3{font-size:.82rem;line-height:1.25}
+  .product-body{padding-top:8px;gap:4px}
+  .product-foot{flex-direction:column;align-items:flex-start;gap:2px}
+  .availability{font-size:.7rem;gap:5px}
+  .product-action{font-size:.78rem;text-underline-offset:4px}
+  .badge{font-size:.62rem;padding:2px 5px;top:6px;left:6px}
+  .demo-flag{display:block;margin:3px 0 0;width:max-content;font-size:.6rem}
+  .release-month{font-size:.78rem;padding:8px 10px}
+  .release-body{padding:10px}
+  .reference{font-size:.7rem}
+  .news-all{display:inline-block;margin-top:14px}
+  .news-list.show-all,.release-row.show-all{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin-inline:0;padding:0;gap:18px 10px}
+  .news-list.show-all .product,.show-all .release{display:flex!important}
   #news-more{display:none}
   .event{grid-template-columns:64px 1fr;gap:16px}
   .event-date strong{font-size:1.6rem}
@@ -378,9 +399,6 @@ h3{font-size:1.15rem;letter-spacing:-.01em}
   .rayon-mangas .rayon-body,.rayon-figurines .rayon-body{padding:16px}
   .rayon h3{font-size:1.3rem}
   .other-list{grid-template-columns:1fr}
-  .release-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;gap:14px;margin-inline:-18px;padding:0 18px 6px;scrollbar-width:none}
-  .release-row::-webkit-scrollbar{display:none}
-  .release{flex:0 0 74%;scroll-snap-align:start}
   .preorder-how ol{flex-direction:column;gap:14px}
   .buy-top{grid-template-columns:1fr}
   .buy-figure{justify-items:start;text-align:left}

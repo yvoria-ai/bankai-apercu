@@ -138,6 +138,7 @@
     const list=news.length?news:items;
     if(!list.length)return;
     $('news-list').replaceChildren(...list.map(productCard));$('news-list').classList.add('has-products');
+    if(list.length>6){$('news-all').hidden=false;$('news-all').addEventListener('click',()=>{$('news-list').classList.add('show-all');$('news-all').hidden=true})}
     const more=$('news-more');
     if(list.length>4){
       more.hidden=false;
@@ -175,6 +176,7 @@
     });
     const nodes=[row];
     list.replaceChildren(...nodes);
+    if(preorders.length>6){const b=make('button','text-link news-all','Voir toutes les précommandes');b.type='button';b.addEventListener('click',()=>{row.classList.add('show-all');b.remove()});list.append(b)}
   }
   function prefill(subject,message){$('subject').value=subject;if(!$('message').value||$('message').dataset.auto==='1'){$('message').value=message;$('message').dataset.auto='1'}}
   // Rayons : les trois principaux visibles, les autres derrière un bouton.
