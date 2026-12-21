@@ -37,7 +37,7 @@
     const [y,m,d]=iso.split('-').map(Number);
     return new Intl.DateTimeFormat('fr-CH',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(y,m-1,d)));
   };
-  const formatTime = t => t.replace(':',' h ');
+  const formatTime = t => t.replace(':','\u00a0h\u00a0'); // espaces insécables : « 18 h 30 » ne se coupe jamais
   const demoFlag = () => make('span','demo-flag','Exemple');
   const weekdayOf = iso => {const [y,m,d]=iso.split('-').map(Number);return new Date(Date.UTC(y,m-1,d)).getUTCDay()};
   function updateHours() {
@@ -97,7 +97,7 @@
     const scene=$('hero-scene');
     if(ready.length){
       scene.append(make('div','scene-sun'));
-      ready.forEach((c,i)=>{const img=make('img','scene-char scene-char-'+(i+1));img.src='assets/visuels/'+c.image;img.alt=[str(c.name),str(c.universe)].filter(Boolean).join(', ');img.decoding='async';if(i<2)img.fetchPriority='high';scene.append(img)});
+      ready.forEach((c,i)=>{const img=make('img','scene-char scene-char-'+(i+1));const small=c.image.replace(/\.(\w+)$/,'-s.$1');img.srcset='assets/visuels/'+small+' 360w, assets/visuels/'+c.image+' 700w';img.sizes='(max-width: 699px) 26vw, 700px';img.src='assets/visuels/'+c.image;img.alt=[str(c.name),str(c.universe)].filter(Boolean).join(', ');img.decoding='async';if(i<2)img.fetchPriority='high';scene.append(img)});
       scene.setAttribute('role','img');scene.setAttribute('aria-label','Personnages de '+ready.map(c=>str(c.universe)).filter(Boolean).join(', '));
       scene.hidden=false;$('banner-photo').hidden=true;$('banner').classList.add('has-scene');
     }else if(cfg.placeholders&&chars.length){
@@ -105,6 +105,9 @@
       chars.forEach((c,i)=>{const slot=make('div','scene-char scene-slot scene-char-'+(i+1));slot.append(make('strong','',str(c.universe)),make('span','',str(c.name)),make('em','','Visuel autorisé à fournir'));scene.append(slot)});
       scene.setAttribute('aria-hidden','true');
       scene.hidden=false;$('banner-photo').hidden=true;$('banner').classList.add('has-scene');
+    }else{
+      const photo=$('banner-photo'),tpl=$('banner-photo-src');
+      if(tpl&&!photo.firstChild){photo.append(tpl.content.cloneNode(true));photo.hidden=false}
     }
   }
   function renderClosing(){

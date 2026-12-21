@@ -374,7 +374,8 @@ h3{font-size:1.15rem;letter-spacing:-.01em}
   .hero-info>div{padding:0 0 12px}
   .hero-info dd{white-space:normal}
   .hero-info>div+div{padding:12px 0 0;border-left:0;border-top:1px solid #d8d1c9}
-  .hero-actions .button{flex:1}
+  .hero-actions{flex-wrap:nowrap;gap:10px 18px}
+  .hero-actions .button{flex:1;padding-inline:14px}
   .menu-toggle{margin-left:auto}
   .header nav{padding:6px 18px 16px}
   .banner-photo img{height:auto;aspect-ratio:900/473}
@@ -392,19 +393,19 @@ h3{font-size:1.15rem;letter-spacing:-.01em}
   .news-list .product:nth-child(n+7),.release:nth-child(n+7){display:none}
   .news-list .product-extra[data-collapsed]{display:flex}
   .news-list .product-extra[data-collapsed]:nth-child(n+7){display:none}
-  .product-meta{font-size:.68rem;gap:0 6px}
+  .product-meta{font-size:.75rem;gap:0 6px}
   .product-meta{flex-direction:column}
   .product-meta span+span::before{content:none}
   .product h3,.release h3{font-size:.82rem;line-height:1.25}
   .product-body{padding-top:8px;gap:4px}
   .product-foot{flex-direction:column;align-items:flex-start;gap:2px}
-  .availability{font-size:.7rem;gap:5px}
+  .availability{font-size:.75rem;gap:5px}
   .product-action{font-size:.78rem;text-underline-offset:4px}
-  .badge{font-size:.62rem;padding:2px 5px;top:6px;left:6px}
-  .demo-flag{display:block;margin:3px 0 0;width:max-content;font-size:.6rem}
+  .badge{font-size:.68rem;padding:2px 5px;top:6px;left:6px}
+  .demo-flag{display:block;margin:3px 0 0;width:max-content;font-size:.66rem}
   .release-month{font-size:.78rem;padding:8px 10px}
   .release-body{padding:10px}
-  .reference{font-size:.7rem}
+  .reference{font-size:.75rem}
   .news-all{display:inline-block;margin-top:14px}
   .news-list.show-all,.release-row.show-all{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;margin-inline:0;padding:0;gap:18px 10px}
   .news-list.show-all .product,.show-all .release{display:flex!important}
@@ -420,8 +421,10 @@ h3{font-size:1.15rem;letter-spacing:-.01em}
   .rayon-figurines img{order:0}
   .rayon-mangas .rayon-body,.rayon-figurines .rayon-body{padding:16px}
   .rayon h3{font-size:1.3rem}
+  .rayon .text-link{white-space:normal}
   .other-list{grid-template-columns:1fr}
   .preorder-how ol{flex-direction:column;gap:14px}
+  .preorder-how li{grid-template-columns:18px 1fr}
   .buy-top{grid-template-columns:1fr}
   .buy-figure{justify-items:start;text-align:left}
   .buy-actions{grid-template-columns:1fr}
@@ -430,7 +433,7 @@ h3{font-size:1.15rem;letter-spacing:-.01em}
   .checklist ul{grid-template-columns:repeat(2,1fr)}
   .about-list{grid-template-columns:1fr}
   .infos-layout{grid-template-columns:1fr}
-  .map-area{min-height:320px}
+  .map-area{min-height:320px;background-image:url(photos/banniere-mobile.webp)}
   .field-row{grid-template-columns:1fr}
   .field-row div+div label{margin-top:14px}
   .farewell-inner{grid-template-columns:1fr;min-height:0;gap:0}
@@ -444,6 +447,21 @@ h3{font-size:1.15rem;letter-spacing:-.01em}
   .footer{padding-bottom:78px}
   .callbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
   .callbar.is-visible{transform:none}
+  /* Zones tactiles : la surface cliquable des liens texte grandit sans rien déplacer */
+  .text-link,.more-link,.product-action,.plain-button,.footer a,.phone{position:relative}
+  .text-link::after,.more-link::after,.product-action::after,.plain-button::after,.footer a::after,.phone::after{content:"";position:absolute;inset:-9px -6px}
+  .hours td{white-space:nowrap}
+  .hours tr.today th::after{display:block;margin:2px 0 0}
+  /* Précommandes : la mention passe en bandeau au-dessus de l'image, l'image reste carrée et entière */
+  .release-visual{display:flex;flex-direction:column;aspect-ratio:auto}
+  .release .badge{position:static;border-radius:0;text-align:center;padding:4px 3px;line-height:1.2}
+  .release-visual img{aspect-ratio:1;height:auto}
+}
+/* Petits téléphones : les rayons Mangas et Figurines passent en pile, image au-dessus */
+@media (max-width:399px){
+  .rayon-mangas,.rayon-figurines{grid-template-columns:1fr}
+  .rayon-mangas img,.rayon-figurines img{height:auto;min-height:0;aspect-ratio:16/9}
+  .hero-actions .button{padding-inline:12px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
