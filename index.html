@@ -22,6 +22,7 @@
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
+  <div class="closure-bar" id="closure-bar" role="status" hidden><p id="closure-text"></p></div>
 
   <header class="header" id="haut">
     <div class="container header-inner">
@@ -252,7 +253,8 @@
               <tr data-day="6"><th scope="row">Samedi</th><td>10 h 30 – 18 h 30</td></tr>
               <tr data-day="0"><th scope="row">Dimanche</th><td>Fermé</td></tr>
             </tbody></table>
-            <p class="caption">Jours fériés : horaires spéciaux, appelez avant de passer.</p>
+            <div class="special-hours" id="special-hours" hidden><h3>Horaires spéciaux</h3><ul id="special-list"></ul></div>
+            <p class="caption" id="hours-caption">Jours fériés : horaires spéciaux, appelez avant de passer.</p>
           </div>
           <div class="map-area" id="map-area">
             <div class="map-placeholder" id="map-placeholder">

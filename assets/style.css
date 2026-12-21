@@ -132,7 +132,7 @@ h3{font-size:1.15rem;letter-spacing:-.01em}
 .news-all{display:none}
 
 /* 3. Calendrier (fond noir : le rendez-vous) */
-.events-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,56px);align-items:start}
+.events-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:clamp(24px,4vw,56px);align-items:start}
 .weekly{border:1px solid var(--line-dark);border-left:0;border-right:0;padding:22px 0;margin-bottom:8px}
 .weekly-day{color:#ff6b78;font-weight:700;margin-bottom:6px}
 .weekly h3{font-size:clamp(1.4rem,2.4vw,1.9rem)}
@@ -311,6 +311,14 @@ h3{font-size:1.15rem;letter-spacing:-.01em}
 .legal p{color:var(--muted)}
 
 .callbar{display:none}
+/* Fermetures annoncées : une ligne en haut, police du texte, graisse légère */
+.closure-bar{background:var(--ink);color:#fff;font-size:.84rem;font-weight:400;text-align:center;padding:8px 18px;line-height:1.4}
+.closure-bar .demo-flag{display:inline-block;margin:0 0 0 8px;color:#bbb;border-color:#666}
+.closure-short{display:none}
+.special-hours{margin-top:16px;padding:12px 14px;background:var(--soft);border-radius:var(--r)}
+.special-hours h3{font-size:.95rem;margin-bottom:4px}
+.special-hours li{font-size:.92rem;color:var(--ink)}
+.badge-lang{left:auto;right:10px;background:var(--ink);color:#fff}
 .button.phone-only{display:none}
 
 /* Grand écran */
@@ -337,7 +345,7 @@ h3{font-size:1.15rem;letter-spacing:-.01em}
   .header nav.is-closed{display:none}
   .news-list.has-products{grid-template-columns:repeat(2,1fr)}
   .events-layout{grid-template-columns:1fr}
-  .calendar-panel{max-width:520px}
+  .calendar-panel{max-width:none}
   .shop-grid{grid-template-columns:1fr 1fr}
   .rayon-cartes{grid-row:auto;grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
   .rayon-cartes img{aspect-ratio:auto;height:100%}
@@ -459,12 +467,36 @@ h3{font-size:1.15rem;letter-spacing:-.01em}
 }
 /* Téléphone, version 2 : page deux fois plus courte, textes et images à taille de lecture.
    Échelle : titres 1,75 rem, texte 16 px, secondaire 14 px, rien sous 12 px. */
+/* Calendrier : le nom de l'événement dans la case du jour, dès la tablette */
+@media (min-width:700px){
+  .calendar{text-align:left}
+  .calendar th{text-align:left;padding:6px 8px}
+  .calendar td{height:78px;vertical-align:top;padding:6px;border:1px solid var(--line-dark)}
+  .calendar td:empty{background:#161616}
+  .day-num{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 4px;border-radius:13px;font-size:.86rem}
+  .calendar .current::before,.calendar .has-event::after{display:none}
+  .calendar .current .day-num{box-shadow:inset 0 0 0 1.5px #fff}
+  .calendar .has-event .day-num{background:var(--red)}
+  .calendar .has-event.past .day-num{background:#3a2326}
+  .day-events{display:grid;gap:3px;margin-top:4px}
+  .day-events li{font-size:.72rem;line-height:1.25;font-weight:600;color:#fff;background:#3a1d21;border-radius:3px;padding:2px 5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word}
+  .calendar .past .day-events li{background:#262626;color:#999}
+  .day-events .day-more{background:none;color:var(--muted-dark);padding:0 5px}
+}
+@media (max-width:699px){
+  .day-events{display:none}
+}
 @media (max-width:699px){
   .section{padding:44px 0}
   h2{font-size:1.75rem}
   .section-head{margin-bottom:18px}
   .section-head p{font-size:.95rem;margin-top:6px}
   .button.phone-only{display:inline-flex}
+  .closure-bar{font-size:.8rem;padding:7px 14px}
+  .closure-long{display:none}
+  .closure-short{display:inline}
+  .release .badge-lang{position:absolute;top:6px;right:6px;left:auto;border-radius:3px;padding:2px 5px;line-height:1.5}
+  .badge-lang{top:6px;right:6px;left:auto;padding:2px 5px}
 
   /* Bannière : étiquettes à gauche, valeurs à droite */
   .hero-overlay{padding:18px 0 22px}
@@ -479,7 +511,8 @@ h3{font-size:1.15rem;letter-spacing:-.01em}
   #nouveautes{padding-top:32px}
 
   /* Rails : deux articles lisibles et l'amorce du troisième */
-  .news-list .product,.release{flex:0 0 calc((100vw - 56px) / 2.3);scroll-snap-align:start}
+  .news-list .product,.release{flex:0 0 calc((100vw - 56px) / 2.3);min-width:0;scroll-snap-align:start}
+  .product-visual,.release-visual{grid-template-columns:minmax(0,1fr)}
   .news-list.show-all,.release-row.show-all{grid-template-columns:repeat(2,1fr);gap:22px 12px}
   .product-meta{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.78rem}
   .product-meta span+span::before,.product-meta strong+span::before{content:"·";margin:0 5px}

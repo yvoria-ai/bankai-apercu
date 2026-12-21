@@ -10,13 +10,17 @@
  *     ou photo d'une figurine officielle de Goku prise en boutique.
  *
  * PRODUITS (news) : {title, licence, category: "manga"|"cartes"|"figurines", image, alt,
- *     price: "CHF 12.90" (facultatif), availability: "disponible"|"stock-limite"|"sur-commande"|"epuise", status: "Nouveau"}
+ *     price: "CHF 12.90" (facultatif), availability: "disponible"|"stock-limite"|"sur-commande"|"epuise", status: "Nouveau",
+ *     language: "FR"|"JP"|"EN"|"DE"|"IT"|"KR"|"CN" (facultatif : étiquette de langue sur la photo)}
  *   image = nom de fichier placé dans assets/products/ (webp, png ou jpg).
- * PRÉCOMMANDES (preorders) : {title, licence, category, brand: "Bandai", reference, release: "AAAA-MM" ou "AAAA-MM-JJ", image, alt}
- * ÉVÉNEMENTS (events) : {date: "AAAA-MM-JJ", time: "HH:MM", title, game: "jeu ou univers", description, registration: "modalité d'inscription"}
+ * PRÉCOMMANDES (preorders) : {title, licence, category, brand: "Bandai", reference, release: "AAAA-MM" ou "AAAA-MM-JJ", image, alt, language}
+ * ÉVÉNEMENTS (events) : {date: "AAAA-MM-JJ", time: "HH:MM", title, game: "jeu ou univers", price: "CHF 6.–" (prix d'entrée, facultatif),
+ *     description, registration: "modalité d'inscription"} ; le titre s'affiche aussi dans la case du jour du calendrier.
  * RENDEZ-VOUS FIXE (weekly) : {weekday: 1 à 7 (3 = mercredi), time: "HH:MM" (facultatif), title, description}
  *   À remplir seulement quand Bankai a confirmé le nom, le jour et l'horaire.
  * HORAIRES EXCEPTIONNELS (hours.closed) : dates de fermeture hors horaires habituels, ex. ["2026-12-25", "2027-01-01"].
+ *   Un bandeau « Boutique fermée … » apparaît en haut du site 14 jours avant, et « Horaires spéciaux » sous les horaires
+ *   60 jours avant. Les dates qui se suivent (jours habituels de fermeture compris) forment une seule période.
  * CONTACT : email vide = le formulaire prépare la demande pour l'appel (rien n'est envoyé) ;
  *   email rempli = la demande s'ouvre dans la messagerie du visiteur, adressée à Bankai.
  */

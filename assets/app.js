@@ -40,10 +40,25 @@
   const formatTime = t => t.replace(':','\u00a0h\u00a0'); // espaces insécables : « 18 h 30 » ne se coupe jamais
   const demoFlag = () => make('span','demo-flag','Exemple');
   const weekdayOf = iso => {const [y,m,d]=iso.split('-').map(Number);return new Date(Date.UTC(y,m-1,d)).getUTCDay()};
+  // Horaires réels de la boutique ; jours de fermeture exceptionnels dans data.js (hours.closed).
+  const schedule={2:['13:30','18:30'],3:['13:30','18:30'],4:['13:30','18:30'],5:['13:30','18:30'],6:['10:30','18:30']};
+  const closedDates=[...new Set((source.hours&&Array.isArray(source.hours.closed)?source.hours.closed:[]).filter(goodDate))].sort();
+  const isoAdd=(iso,k)=>{const [y,m,d]=iso.split('-').map(Number);const t=new Date(Date.UTC(y,m-1,d+k));return dateKey(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate())};
+  // Périodes de fermeture : deux dates se rejoignent si seuls des jours habituellement fermés les séparent.
+  const closureRanges=from=>{const out=[];for(const iso of closedDates){const last=out[out.length-1];
+    if(last){let k=isoAdd(last.end,1),bridge=true;while(k<iso){if(schedule[weekdayOf(k)]){bridge=false;break}k=isoAdd(k,1)}if(bridge){last.end=iso;continue}}
+    out.push({start:iso,end:iso})}return out.filter(r=>r.end>=from)};
+  const dayMonth=(iso,short)=>{const d=Number(iso.slice(8)),m=Number(iso.slice(5,7));return (d===1?'1er':d)+'\u00a0'+(short?monthsShort:months)[m-1]};
+  const rangeText=(r,today,short)=>{
+    if(r.start<=today)return r.end===today?'aujourd’hui':'jusqu’au '+dayMonth(r.end,short);
+    if(r.start===r.end)return 'le '+dayMonth(r.start,short);
+    const d1=Number(r.start.slice(8));return 'du '+(r.start.slice(5,7)===r.end.slice(5,7)?(d1===1?'1er':d1):dayMonth(r.start,short))+' au '+dayMonth(r.end,short)};
+  const langLabels={FR:'Version française',DE:'Version allemande',IT:'Version italienne',EN:'Version anglaise',JP:'Version japonaise',KR:'Version coréenne',CN:'Version chinoise'};
+  const langBadge=p=>{const k=str(p.language).toUpperCase();if(!langLabels[k])return null;const b=make('span','badge badge-lang');b.title=langLabels[k];
+    const v=make('span','',k);v.setAttribute('aria-hidden','true');b.append(v,make('span','sr',langLabels[k]));return b};
+  let lastClosure=null;
   function updateHours() {
-    // Horaires réels de la boutique ; jours de fermeture exceptionnels dans data.js (hours.closed).
-    const schedule={2:['13:30','18:30'],3:['13:30','18:30'],4:['13:30','18:30'],5:['13:30','18:30'],6:['10:30','18:30']};
-    const closed=(source.hours&&Array.isArray(source.hours.closed)?source.hours.closed:[]).filter(goodDate);
+    const closed=closedDates;
     const dayAt=k=>{const t=new Date(Date.UTC(now.y,now.m,now.d+k));return {iso:dateKey(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()),wd:t.getUTCDay(),d:t.getUTCDate(),m:t.getUTCMonth()}};
     const slot=x=>closed.includes(x.iso)?null:schedule[x.wd]||null;
     const today=dayAt(0),h=slot(today),weekday=today.wd;
@@ -57,10 +72,22 @@
         text='Fermé · Ouvre '+(k===1?'demain':k<7?dayNames[x.wd]:'le '+x.d+' '+months[x.m])+' à '+formatTime(n[0]);break}
     }
     $('opening-text').textContent=text;
+    // Fermetures annoncées : bandeau du haut (dans les 14 jours) et horaires spéciaux (dans les 60 jours).
+    const ranges=closureRanges(today.iso),soon=ranges.filter(r=>r.start<=isoAdd(today.iso,14)),later=ranges.filter(r=>r.start<=isoAdd(today.iso,60));
+    const closureKey=JSON.stringify([today.iso,soon,later]);
+    if(closureKey!==lastClosure){lastClosure=closureKey;
+      const bar=$('closure-text');bar.replaceChildren();
+      if(soon.length){bar.append(make('span','closure-long','Boutique fermée '+soon.map(r=>rangeText(r,today.iso)).join(' et ')+'.'),make('span','closure-short','Boutique fermée '+rangeText(soon[0],today.iso,true).replace(/\.$/,'')+'.'));if(isDemo)bar.append(demoFlag())}
+      $('closure-bar').hidden=!soon.length;
+      $('special-list').replaceChildren(...later.map(r=>make('li','','Fermé '+rangeText(r,today.iso))));
+      const sh=document.querySelector('#special-hours h3');if(isDemo&&later.length&&!sh.querySelector('.demo-flag'))sh.append(demoFlag());
+      $('special-hours').hidden=!later.length;$('hours-caption').hidden=!!later.length}
     document.querySelector('.open-dot').classList.toggle('is-open',open);
     document.querySelectorAll('[data-day]').forEach(tr=>{
       const isToday=Number(tr.dataset.day)===weekday;
       tr.classList.toggle('today',isToday);
+      const td=tr.querySelector('td');if(!td.dataset.base)td.dataset.base=td.textContent;
+      td.textContent=isToday&&closed.includes(today.iso)&&schedule[weekday]?'Fermé exceptionnellement':td.dataset.base;
       if(isToday) tr.setAttribute('aria-current','date');else tr.removeAttribute('aria-current');
     });
   }
@@ -124,6 +151,7 @@
     if(i>=4) article.dataset.collapsed='';
     const media=picture(p.image,'products',str(p.alt),'product-visual','Photo à venir');
     if(str(p.status)) media.append(make('span','badge'+(p.status==='Nouveau'?' badge-new':''),p.status));
+    const lang=langBadge(p);if(lang)media.append(lang);
     const body=make('div','product-body');
     const meta=make('p','product-meta');meta.append(make('span','',categories[p.category]));if(str(p.licence))meta.append(make('span','',p.licence));
     const title=make('h3','',p.title);if(isDemo)title.append(demoFlag());
@@ -171,6 +199,7 @@
       card.append(make('p','release-month',r.day?r.day+' '+r.label.split(' ')[1]:r.label));
       const media=picture(p.image,'products',str(p.alt),'release-visual','Photo à venir');
       media.append(make('span','badge badge-pre','Précommande ouverte'));
+      const lang=langBadge(p);if(lang)media.append(lang);
       const body=make('div','release-body');
       const meta=make('p','product-meta');if(str(p.brand))meta.append(make('strong','brand',p.brand));if(str(p.licence))meta.append(make('span','',p.licence));meta.append(make('span','',categories[p.category]));
       const title=make('h3','',p.title);if(isDemo)title.append(demoFlag());
@@ -221,7 +250,7 @@
       date.append(make('span','event-dow',dayNames[weekdayOf(e.date)].slice(0,3)+'.'),make('strong','',String(d)),make('span','',monthsShort[m-1]));
       if(str(e.game))body.append(make('p','event-game',e.game));
       const title=make('h3','',e.title);if(isDemo)title.append(demoFlag());body.append(title);
-      const info=[formatTime(e.time),str(e.registration),str(e.description)].filter(Boolean).join(' · ');
+      const info=[formatTime(e.time),str(e.price)?'Entrée\u00a0: '+str(e.price):'',str(e.registration),str(e.description)].filter(Boolean).join(' · ');
       body.append(make('p','event-info',info));
       li.append(date,body);return li;
     }));
@@ -240,9 +269,14 @@
       for(let j=0;j<7;j++){
         const day=i*7+j-start+1;
         if(day<1||day>last){row.append(make('td'));continue}
-        const iso=dateKey(y,m,day),count=events.filter(e=>e.date===iso).length+weekly.filter(w=>w.weekday===j+1).length,td=make('td','day',String(day));
+        const iso=dateKey(y,m,day),td=make('td','day');
+        const items=[...weekly.filter(w=>w.weekday===j+1).map(w=>({time:w.time||'',title:w.title.trim()})),...events.filter(e=>e.date===iso).map(e=>({time:e.time,title:e.title.trim()}))].sort((a,b)=>a.time.localeCompare(b.time)),count=items.length;
+        td.append(make('span','day-num',String(day)));
+        if(count){const ul=make('ul','day-events');ul.setAttribute('aria-hidden','true');
+          items.slice(0,2).forEach(x=>{const li=make('li','',x.title);li.title=(x.time?formatTime(x.time)+' · ':'')+x.title;ul.append(li)});
+          if(count>2)ul.append(make('li','day-more','+\u00a0'+(count-2)));td.append(ul)}
         if(iso===now.date){td.classList.add('current');td.setAttribute('aria-current','date')}
-        if(count){total+=count;td.classList.add('has-event');if(iso<now.date)td.classList.add('past');td.append(make('span','sr',', '+count+' événement'+(count===1?'':'s')))}
+        if(count){total+=count;td.classList.add('has-event');if(iso<now.date)td.classList.add('past');td.append(make('span','sr',', '+items.map(x=>x.title).join(', ')))}
         row.append(td);
       }body.append(row);
     }table.append(body);$('calendar-grid').replaceChildren(table);
