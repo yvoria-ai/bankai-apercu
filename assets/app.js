@@ -41,16 +41,20 @@
   const demoFlag = () => make('span','demo-flag','Exemple');
   const weekdayOf = iso => {const [y,m,d]=iso.split('-').map(Number);return new Date(Date.UTC(y,m-1,d)).getUTCDay()};
   function updateHours() {
-    const weekday=new Date(Date.UTC(now.y,now.m,now.d)).getUTCDay();
-    const start=weekday===6?'10:30':'13:30';
-    const workday=weekday>=2&&weekday<=6;
-    const open=workday&&now.time>=start&&now.time<'18:30';
+    // Horaires réels de la boutique ; jours de fermeture exceptionnels dans data.js (hours.closed).
+    const schedule={2:['13:30','18:30'],3:['13:30','18:30'],4:['13:30','18:30'],5:['13:30','18:30'],6:['10:30','18:30']};
+    const closed=(source.hours&&Array.isArray(source.hours.closed)?source.hours.closed:[]).filter(goodDate);
+    const dayAt=k=>{const t=new Date(Date.UTC(now.y,now.m,now.d+k));return {iso:dateKey(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()),wd:t.getUTCDay(),d:t.getUTCDate(),m:t.getUTCMonth()}};
+    const slot=x=>closed.includes(x.iso)?null:schedule[x.wd]||null;
+    const today=dayAt(0),h=slot(today),weekday=today.wd;
+    const open=!!h&&now.time>=h[0]&&now.time<h[1];
     let text;
-    if(open) text='Ouvert maintenant · jusqu’à 18 h 30';
-    else if(workday&&now.time<start) text='Ouvre aujourd’hui à '+formatTime(start);
+    if(open) text='Ouvert actuellement · Ferme à '+formatTime(h[1]);
+    else if(h&&now.time<h[0]) text='Fermé · Ouvre aujourd’hui à '+formatTime(h[0]);
     else {
-      const next=weekday===6||weekday===0?2:weekday+1;
-      text='Fermé · ouvre '+(next===weekday+1?'demain':dayNames[next])+' à '+(next===6?'10 h 30':'13 h 30');
+      text='Fermé';
+      for(let k=1;k<=21;k++){const x=dayAt(k),n=slot(x);if(!n)continue;
+        text='Fermé · Ouvre '+(k===1?'demain':k<7?dayNames[x.wd]:'le '+x.d+' '+months[x.m])+' à '+formatTime(n[0]);break}
     }
     $('opening-text').textContent=text;
     document.querySelector('.open-dot').classList.toggle('is-open',open);
