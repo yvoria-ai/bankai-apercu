@@ -9,7 +9,9 @@
   };
   const pad = n => String(n).padStart(2, '0');
   const categories = {manga:'Mangas',cartes:'Cartes à collectionner',figurines:'Figurines'};
+  const availabilityLabels = {'disponible':'Disponible en boutique','stock-limite':'Stock limité','sur-commande':'Sur commande','epuise':'Épuisé'};
   const months = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  const monthsShort = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
   const dayNames = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
   const dateKey = (y,m,d) => y + '-' + pad(m+1) + '-' + pad(d);
   const getNow = () => {
@@ -25,13 +27,12 @@
   const goodTime = s => typeof s === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(s);
   const source = window.BANKAI_DATA || {};
   const isDemo = source.demo === true;
+  const str = v => typeof v === 'string' && v.trim() ? v.trim() : '';
   const products = a => (Array.isArray(a)?a:[]).filter(p=>p && typeof p.title==='string' && p.title.trim() && Object.hasOwn(categories,p.category));
   const items = products(source.products), news = products(source.news), preorders = products(source.preorders);
   const events = (Array.isArray(source.events)?source.events:[]).filter(e=>e&&goodDate(e.date)&&goodTime(e.time)&&typeof e.title==='string'&&e.title.trim()).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
-  const weekly = (Array.isArray(source.weekly)?source.weekly:[]).filter(w=>w&&Number.isInteger(w.weekday)&&w.weekday>=1&&w.weekday<=7&&goodTime(w.time)&&typeof w.title==='string'&&w.title.trim());
+  const weekly = (Array.isArray(source.weekly)?source.weekly:[]).filter(w=>w&&Number.isInteger(w.weekday)&&w.weekday>=1&&w.weekday<=7&&(w.time===undefined||goodTime(w.time))&&str(w.title));
   let now=getNow(),view={y:now.y,m:now.m};
-  const buttonLink=(label,href,cls='button')=>{const a=make('a',cls,label);a.href=href;return a};
-  const phone='tel:+41244380188';
   const formatDate = iso => {
     const [y,m,d]=iso.split('-').map(Number);
     return new Intl.DateTimeFormat('fr-CH',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(y,m-1,d)));
@@ -39,17 +40,6 @@
   const formatTime = t => t.replace(':',' h ');
   const demoFlag = () => make('span','demo-flag','Exemple');
   const weekdayOf = iso => {const [y,m,d]=iso.split('-').map(Number);return new Date(Date.UTC(y,m-1,d)).getUTCDay()};
-  // Dates à venir : événements datés + rendez-vous de chaque semaine, sur les 60 prochains jours.
-  function upcoming(limit){
-    const list=events.filter(e=>e.date>now.date||(e.date===now.date&&e.time>=now.time)).map(e=>({...e,recurring:false}));
-    if(weekly.length){
-      for(let i=0;i<60;i++){
-        const t=new Date(Date.UTC(now.y,now.m,now.d+i)),iso=t.toISOString().slice(0,10),wd=t.getUTCDay()||7;
-        weekly.filter(w=>w.weekday===wd&&(iso>now.date||w.time>=now.time)).forEach(w=>list.push({...w,date:iso,recurring:true}));
-      }
-    }
-    return list.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,limit);
-  }
   function updateHours() {
     const weekday=new Date(Date.UTC(now.y,now.m,now.d)).getUTCDay();
     const start=weekday===6?'10:30':'13:30';
@@ -70,8 +60,9 @@
       if(isToday) tr.setAttribute('aria-current','date');else tr.removeAttribute('aria-current');
     });
   }
+  if(isDemo) $('demo-note').hidden=false;
   // Menu : sans JS, tous les liens restent visibles.
-  const nav=$('nav'),toggle=$('menu-toggle'),mobile=matchMedia('(max-width:959px)');
+  const nav=$('nav'),toggle=$('menu-toggle'),mobile=matchMedia('(max-width:1023px)');
   function menu(open,returnFocus=false){
     nav.classList.toggle('is-closed',mobile.matches&&!open);
     toggle.setAttribute('aria-expanded',String(mobile.matches&&open));
@@ -84,93 +75,152 @@
     if(e.key==='Escape'&&mobile.matches&&toggle.getAttribute('aria-expanded')==='true'){menu(false,true);}
   });
   nav.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]')&&mobile.matches)menu(false);});
-  // Les images du catalogue viennent uniquement de assets/products/.
+  // Les images viennent uniquement des dossiers du site.
   const validImage = name=>typeof name==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]*\.(?:webp|png|jpe?g)$/i.test(name);
-  function visual(p,cls){
+  function picture(file,folder,alt,cls,fallback){
     const box=make('div',cls);
-    if(validImage(p.image)){
-      const img=make('img');img.alt=typeof p.alt==='string'?p.alt:'';img.loading='lazy';img.width=600;img.height=600;
-      img.addEventListener('error',()=>box.replaceChildren(make('span','','Photo à venir')),{once:true});
-      img.src='assets/products/'+p.image;box.append(img);
-    }else box.append(make('span','','Photo à venir'));
+    if(validImage(file)){
+      const img=make('img');img.alt=alt||'';img.loading='lazy';img.decoding='async';
+      img.addEventListener('error',()=>box.replaceChildren(make('span','visual-missing',fallback)),{once:true});
+      img.src='assets/'+folder+'/'+file;box.append(img);
+    }else box.append(make('span','visual-missing',fallback));
     return box;
+  }
+  // Bannière : scène des quatre univers dès que les visuels sont fournis, sinon photo réelle de la boutique.
+  function renderScene(){
+    const cfg=source.heroScene||{},chars=(Array.isArray(cfg.characters)?cfg.characters:[]).slice(0,4);
+    const ready=chars.filter(c=>c&&validImage(c.image));
+    const scene=$('hero-scene');
+    if(ready.length){
+      scene.append(make('div','scene-sun'));
+      ready.forEach((c,i)=>{const img=make('img','scene-char scene-char-'+(i+1));img.src='assets/visuels/'+c.image;img.alt=[str(c.name),str(c.universe)].filter(Boolean).join(', ');img.decoding='async';if(i<2)img.fetchPriority='high';scene.append(img)});
+      scene.setAttribute('role','img');scene.setAttribute('aria-label','Personnages de '+ready.map(c=>str(c.universe)).filter(Boolean).join(', '));
+      scene.hidden=false;$('banner-photo').hidden=true;$('banner').classList.add('has-scene');
+    }else if(cfg.placeholders&&chars.length){
+      scene.append(make('div','scene-sun'));
+      chars.forEach((c,i)=>{const slot=make('div','scene-char scene-slot scene-char-'+(i+1));slot.append(make('strong','',str(c.universe)),make('span','',str(c.name)),make('em','','Visuel autorisé à fournir'));scene.append(slot)});
+      scene.setAttribute('aria-hidden','true');
+      scene.hidden=false;$('banner-photo').hidden=true;$('banner').classList.add('has-scene');
+    }
+  }
+  function renderClosing(){
+    const cfg=source.closing||{},box=$('farewell-visual');
+    if(validImage(cfg.image)){
+      const img=make('img','farewell-char');img.src='assets/visuels/'+cfg.image;img.alt=str(cfg.alt)||'Goku';img.loading='lazy';
+      $('farewell-fallback').remove();box.append(img);box.classList.add('has-char');
+    }else if(cfg.placeholder){
+      $('farewell-fallback').remove();
+      const slot=make('div','farewell-slot');slot.append(make('strong','','Goku'),make('em','','Visuel autorisé à fournir'));box.append(slot);box.classList.add('has-char');
+    }
   }
   function productCard(p,i){
     const article=make('article','product'+(i>=4?' product-extra':''));
     if(i>=4) article.dataset.collapsed='';
-    const status=typeof p.status==='string'&&p.status.trim()?p.status:'';
-    if(status) article.append(make('span','badge'+(status==='Nouveau'?' badge-new':''),status));
+    const media=picture(p.image,'products',str(p.alt),'product-visual','Photo à venir');
+    if(str(p.status)) media.append(make('span','badge'+(p.status==='Nouveau'?' badge-new':''),p.status));
+    const body=make('div','product-body');
+    const meta=make('p','product-meta');meta.append(make('span','',categories[p.category]));if(str(p.licence))meta.append(make('span','',p.licence));
     const title=make('h3','',p.title);if(isDemo)title.append(demoFlag());
-    article.append(visual(p,'product-visual'),make('span','product-category',categories[p.category]),title);
-    return article;
+    body.append(meta,title);
+    const foot=make('div','product-foot');
+    const av=availabilityLabels[p.availability];
+    if(av)foot.append(make('span','availability availability-'+p.availability,av));
+    if(str(p.price))foot.append(make('span','price',p.price));
+    body.append(foot);
+    if(p.availability!=='epuise'){
+      const ask=make('a','product-action','Le réserver');ask.href='#contact';
+      ask.addEventListener('click',()=>prefill('Disponibilité d’un produit','Je souhaite réserver : '+p.title+(str(p.licence)&&!isDemo?' ('+p.licence+')':'')));
+      body.append(ask);
+    }
+    article.append(media,body);return article;
   }
   function renderNews(){
-    if(!news.length)return;
-    $('news-list').replaceChildren(...news.map(productCard));
+    const list=news.length?news:items;
+    if(!list.length)return;
+    $('news-list').replaceChildren(...list.map(productCard));$('news-list').classList.add('has-products');
     const more=$('news-more');
-    if(news.length>4){
+    if(list.length>4){
       more.hidden=false;
       more.addEventListener('click',()=>{
         const open=more.getAttribute('aria-expanded')!=='true';
         document.querySelectorAll('.product-extra').forEach(n=>open?n.removeAttribute('data-collapsed'):n.setAttribute('data-collapsed',''));
-        more.setAttribute('aria-expanded',String(open));more.textContent=open?'Voir moins':'Voir plus';
+        more.setAttribute('aria-expanded',String(open));more.textContent=open?'Moins d’arrivages':'Tous les arrivages';
       });
     }
   }
-  function releaseLabel(r){
-    if(typeof r!=='string')return '';
-    if(goodDate(r)){const [y,m,d]=r.split('-').map(Number);return d+' '+months[m-1]+' '+y;}
-    if(/^\d{4}-(0[1-9]|1[0-2])$/.test(r)){const [y,m]=r.split('-').map(Number);return months[m-1]+' '+y;}
-    return '';
+  function releaseParts(r){
+    if(goodDate(r)){const [y,m,d]=r.split('-').map(Number);return {key:r.slice(0,7),label:months[m-1]+' '+y,day:d+' '+months[m-1]};}
+    if(typeof r==='string'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(r)){const [y,m]=r.split('-').map(Number);return {key:r,label:months[m-1]+' '+y,day:''};}
+    return {key:'9999',label:'Date à confirmer',day:''};
   }
   function renderPreorders(){
-    if(!preorders.length)return;
-    const nodes=preorders.slice().sort((a,b)=>String(a.release||'9').localeCompare(String(b.release||'9'))).map(p=>{
-      const li=make('li','preorder'),body=make('div'),date=make('p','preorder-date');
+    const list=$('preorder-list');
+    if(!preorders.length){
+      list.replaceChildren(make('p','preorder-empty','Une sortie Bandai en tête ? Appelez-nous : nous vérifions si elle peut être réservée.'));return;
+    }
+    const row=make('div','release-row');
+    preorders.map(p=>({p,r:releaseParts(p.release)})).sort((a,b)=>a.r.key.localeCompare(b.r.key)).forEach(({p,r})=>{
+      const card=make('article','release');
+      card.append(make('p','release-month',r.day?r.day+' '+r.label.split(' ')[1]:r.label));
+      const media=picture(p.image,'products',str(p.alt),'release-visual','Photo à venir');
+      media.append(make('span','badge badge-pre','Précommande ouverte'));
+      const body=make('div','release-body');
+      const meta=make('p','product-meta');if(str(p.brand))meta.append(make('strong','brand',p.brand));if(str(p.licence))meta.append(make('span','',p.licence));meta.append(make('span','',categories[p.category]));
       const title=make('h3','',p.title);if(isDemo)title.append(demoFlag());
-      body.append(title,make('p','',[typeof p.brand==='string'?p.brand:'',categories[p.category]].filter(Boolean).join(' · ')));
-      const when=releaseLabel(p.release);
-      date.append(make('strong','',when?'Arrivée prévue':'Date à confirmer'),document.createTextNode(when));
-      li.append(visual(p,'preorder-visual'),body,date);return li;
+      body.append(meta,title);
+      if(str(p.reference))body.append(make('p','reference','Réf. '+p.reference));
+      const ask=make('a','product-action','Réserver');ask.href='#contact';
+      ask.addEventListener('click',()=>prefill('Précommande','Je souhaite réserver : '+p.title));
+      body.append(ask);card.append(media,body);row.append(card);
     });
-    $('preorder-list').replaceChildren(...nodes);
+    const nodes=[row];
+    list.replaceChildren(...nodes);
   }
-  // Rayons : les trois principaux visibles, le reste derrière « Découvrir plus ».
+  function prefill(subject,message){$('subject').value=subject;if(!$('message').value||$('message').dataset.auto==='1'){$('message').value=message;$('message').dataset.auto='1'}}
+  // Rayons : les trois principaux visibles, les autres derrière un bouton.
   $('shop-toggle').addEventListener('click',()=>{
     const b=$('shop-toggle'),open=b.getAttribute('aria-expanded')!=='true';
-    $('shop-more').hidden=!open;b.setAttribute('aria-expanded',String(open));b.textContent=open?'Voir moins':'Découvrir plus';
+    $('shop-more').hidden=!open;b.setAttribute('aria-expanded',String(open));b.textContent=open?'Masquer les autres rayons':'Découvrir les autres rayons';
   });
-  document.querySelectorAll('[data-subject]').forEach(a=>a.addEventListener('click',()=>{
-    $('subject').value=a.dataset.subject;if(!$('message').value)$('message').value=a.dataset.hint||'';
-  }));
-  renderNews();renderPreorders();
-  // Partenaires : affichés seulement s'ils sont renseignés.
-  const partners=(Array.isArray(source.partners)?source.partners:[]).filter(p=>p&&typeof p.name==='string'&&p.name.trim());
+  document.querySelectorAll('[data-subject]').forEach(a=>a.addEventListener('click',()=>prefill(a.dataset.subject,'')));
+  renderScene();renderClosing();renderNews();renderPreorders();
+  // Partenaires : rien n'apparaît sans confirmation ; « Partenaire officiel » seulement si official vaut true.
+  const pcfg=source.partners||{};
+  const partners=(pcfg.confirmed===true&&Array.isArray(pcfg.items)?pcfg.items:[]).filter(p=>p&&str(p.name));
   if(partners.length){
-    const box=$('partners');box.append(make('span','',partners[0].label||'Partenaire'),document.createTextNode(partners.map(p=>p.name).join(', ')));
-    if(isDemo)box.append(demoFlag());box.hidden=false;
+    const box=$('partners'),official=partners.every(p=>p.official===true);
+    box.append(make('p','partners-label',official?'Partenaire officiel Bankai':(pcfg.pending?'Partenariat en préparation':'Partenaires')));
+    const row=make('div','partners-row');
+    partners.forEach((p,i)=>{
+      if(i)row.append(make('span','partners-x','×'));
+      if(validImage(p.logo)){const img=make('img');img.src='assets/visuels/'+p.logo;img.alt=p.name;img.loading='lazy';row.append(img)}
+      else row.append(make('span','partner-name',p.name));
+    });
+    box.append(row);if(isDemo)box.append(demoFlag());box.hidden=false;
   }
   // Calendrier : horloge suisse, dates exclusivement issues de data.js.
   let lastNext=null;
-  function renderNext(){
+  function renderAgenda(){
     const w=weekly[0];
     if(w){
-      const box=make('article','weekly'),day=make('p','weekly-day');
-      day.append(make('small','',formatTime(w.time)),document.createTextNode('Chaque '+dayNames[w.weekday%7]));
+      const box=make('article','weekly');
+      box.append(make('p','weekly-day','Chaque '+dayNames[w.weekday%7]+(w.time?' · '+formatTime(w.time):'')));
       const title=make('h3','',w.title);if(isDemo)title.append(demoFlag());
-      box.append(day,title);if(w.description)box.append(make('p','',w.description));
+      box.append(title);if(str(w.description))box.append(make('p','',w.description));
       $('weekly').replaceChildren(box);
     }
-    const list=upcoming(12).filter(e=>!e.recurring).slice(0,4),key=JSON.stringify(list);
+    const list=events.filter(e=>e.date>now.date||(e.date===now.date&&e.time>=now.time)).slice(0,5),key=JSON.stringify(list);
+    $('events-empty').hidden=!!(list.length||w);
+    $('events-layout').classList.toggle('is-empty',!list.length&&!w);
     if(lastNext===key)return;lastNext=key;
-    if(!list.length){$('next-event').hidden=false;$('event-list').replaceChildren();return}
-    $('next-event').replaceChildren(make('h3','','Prochaines dates'));
     $('event-list').replaceChildren(...list.map(e=>{
-      const li=make('li','event'),date=make('time','event-date'),body=make('div');
+      const li=make('li','event'),date=make('time','event-date'),body=make('div','event-body');
       const [,m,d]=e.date.split('-').map(Number);date.dateTime=e.date+'T'+e.time;
-      date.append(make('strong','',String(d)),make('span','',['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][m-1]));
-      const title=make('h4','',e.title);if(isDemo)title.append(demoFlag());
-      body.append(title,make('p','',dayNames[weekdayOf(e.date)]+' · '+formatTime(e.time)+(e.description?' · '+e.description:'')));
+      date.append(make('span','event-dow',dayNames[weekdayOf(e.date)].slice(0,3)+'.'),make('strong','',String(d)),make('span','',monthsShort[m-1]));
+      if(str(e.game))body.append(make('p','event-game',e.game));
+      const title=make('h3','',e.title);if(isDemo)title.append(demoFlag());body.append(title);
+      const info=[formatTime(e.time),str(e.registration),str(e.description)].filter(Boolean).join(' · ');
+      body.append(make('p','event-info',info));
       li.append(date,body);return li;
     }));
   }
@@ -194,16 +244,16 @@
         row.append(td);
       }body.append(row);
     }table.append(body);$('calendar-grid').replaceChildren(table);
-    const status=total?total+' '+(total===1?'date':'dates')+' en '+monthName.toLowerCase()+'.':'Aucune date annoncée pour ce mois.';
+    const status=total?total+' '+(total===1?'date':'dates')+' en '+monthName.toLowerCase()+'.':'Aucune date annoncée ce mois-ci.';
     if($('event-status').textContent!==status)$('event-status').textContent=status;
   }
   function shiftMonth(n){const d=new Date(Date.UTC(view.y,view.m+n,1));view={y:d.getUTCFullYear(),m:d.getUTCMonth()};renderCalendar()}
   $('prev-month').addEventListener('click',()=>shiftMonth(-1));$('next-month').addEventListener('click',()=>shiftMonth(1));
-  $('today-month').addEventListener('click',()=>{now=getNow();view={y:now.y,m:now.m};renderCalendar();renderNext();updateHours()});
-  $('calendar-nav').hidden=false;$('calendar-bottom').hidden=false;renderCalendar();renderNext();updateHours();
-  function tick(){const previousDate=now.date;now=getNow();updateHours();renderNext();if(now.date!==previousDate){renderCalendar()}}
+  $('today-month').addEventListener('click',()=>{now=getNow();view={y:now.y,m:now.m};renderCalendar();renderAgenda();updateHours()});
+  $('calendar-nav').hidden=false;$('calendar-bottom').hidden=false;renderCalendar();renderAgenda();updateHours();
+  function tick(){const previousDate=now.date;now=getNow();updateHours();renderAgenda();if(now.date!==previousDate){renderCalendar()}}
   setInterval(tick,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
-  // Raccourci d'appel sur téléphone : apparaît une fois la bannière dépassée.
+  // Raccourci d'appel sur téléphone : visible une fois la présentation dépassée.
   const callbar=$('callbar'),hero=$('accueil');
   if('IntersectionObserver' in window){new IntersectionObserver(([e])=>callbar.classList.toggle('is-visible',!e.isIntersecting),{threshold:0}).observe(hero)}
   else callbar.classList.add('is-visible');
@@ -213,12 +263,13 @@
     const area=$('map-frame');if(area.querySelector('iframe'))return;
     const frame=make('iframe');frame.title='Google Maps : Bankai Adventures, Yverdon-les-Bains';frame.referrerPolicy='no-referrer';frame.loading='lazy';
     frame.src='https://maps.google.com/maps?q=Rue%20des%20Remparts%2011%2C%201400%20Yverdon-les-Bains&output=embed';
-    area.append(frame);area.hidden=false;area.focus({preventScroll:true});$('map-placeholder').hidden=true;
+    area.append(frame);area.hidden=false;area.focus({preventScroll:true});$('map-placeholder').hidden=true;$('map-area').classList.add('has-map');
   });
-  // Formulaire : sans adresse e-mail confirmée, il prépare la demande pour l'appel (rien n'est envoyé ni stocké).
+  // Formulaire : sans adresse e-mail confirmée, il prépare la demande pour l'appel. Rien n'est envoyé ni stocké.
   const email=source.contact&&typeof source.contact.email==='string'&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(source.contact.email)?source.contact.email:'';
-  if(email)$('contact-submit').textContent='Envoyer ma demande';
-  $('contact-panel').hidden=false;
+  if(email){$('contact-submit').textContent='Ouvrir dans ma messagerie';$('contact-how').textContent='Votre demande s’ouvre dans votre messagerie, adressée à la boutique : vous l’envoyez vous-même.';}
+  $('contact-js').hidden=false;
+  $('message').addEventListener('input',()=>{$('message').dataset.auto='0'});
   $('contact-form').addEventListener('submit',e=>{
     e.preventDefault();const msg=$('message').value.trim();
     if(!msg){$('contact-status').textContent='Écrivez votre demande avant de continuer.';$('message').focus();return}
@@ -227,10 +278,10 @@
     if($('reply').value.trim())lines.push('Pour me répondre : '+$('reply').value.trim());
     if(email){
       location.href='mailto:'+email+'?subject='+encodeURIComponent('Site Bankai : '+$('subject').value)+'&body='+encodeURIComponent(lines.join('\n'));
-      $('contact-status').textContent='Votre messagerie s’ouvre avec la demande prête à envoyer.';return;
+      $('contact-status').textContent='Votre messagerie s’ouvre : le message part seulement quand vous l’envoyez.';return;
     }
     $('prepared').value=lines.join('\n');
-    $('contact-result').hidden=false;$('contact-status').textContent='Votre demande est prête : appelez-nous, elle est sous vos yeux.';
+    $('contact-result').hidden=false;$('contact-status').textContent='Demande prête, rien n’a été envoyé : appelez la boutique et lisez-la.';
     $('prepared').focus({preventScroll:true});
   });
   $('copy-notes').addEventListener('click',async()=>{
