@@ -317,6 +317,7 @@ h3{font-size:1.15rem;letter-spacing:-.01em}
 .legal p{color:var(--muted)}
 
 .callbar{display:none}
+.button.phone-only{display:none}
 
 /* Grand écran */
 @media (min-width:1700px){
@@ -461,6 +462,153 @@ h3{font-size:1.15rem;letter-spacing:-.01em}
   .rayon-mangas,.rayon-figurines{grid-template-columns:1fr}
   .rayon-mangas img,.rayon-figurines img{height:auto;min-height:0;aspect-ratio:16/9}
   .hero-actions .button{padding-inline:12px}
+}
+/* Téléphone, version 2 : page deux fois plus courte, textes et images à taille de lecture.
+   Échelle : titres 1,75 rem, texte 16 px, secondaire 14 px, rien sous 12 px. */
+@media (max-width:699px){
+  .section{padding:44px 0}
+  h2{font-size:1.75rem}
+  .section-head{margin-bottom:18px}
+  .section-head p{font-size:.95rem;margin-top:6px}
+  .button.phone-only{display:inline-flex}
+
+  /* Bannière : étiquettes à gauche, valeurs à droite */
+  .hero-overlay{padding:18px 0 22px}
+  .hero-brand{font-size:.9rem;margin-bottom:6px}
+  .hero h1{font-size:1.4rem;line-height:1.2}
+  .hero-info{margin:16px 0 18px}
+  .hero-info>div{display:grid;grid-template-columns:64px 1fr;gap:0 10px;padding:0 0 10px}
+  .hero-info>div+div{padding:10px 0 0}
+  .hero-info dt{margin:2px 0 0}
+  .hero-info dd{font-size:.9rem}
+  .hours-short{font-size:.84rem}
+  #nouveautes{padding-top:32px}
+
+  /* Rails : deux articles lisibles et l'amorce du troisième */
+  .news-list .product,.release{flex:0 0 calc((100vw - 56px) / 2.3);scroll-snap-align:start}
+  .news-list.show-all,.release-row.show-all{grid-template-columns:repeat(2,1fr);gap:22px 12px}
+  .product-meta{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.78rem}
+  .product-meta span+span::before,.product-meta strong+span::before{content:"·";margin:0 5px}
+  .product h3,.release h3{font-size:.92rem;line-height:1.3}
+  .product-body{padding-top:10px;gap:5px}
+  .availability{font-size:.8rem}
+  .product-action{font-size:.86rem}
+  .badge{font-size:.72rem}
+  .demo-flag{font-size:.72rem}
+  .release-month{font-size:.86rem;padding:9px 12px}
+  .release-body{padding:12px}
+  .reference{font-size:.78rem}
+
+  /* Calendrier : rendez-vous d'abord, grille du mois repliée */
+  .weekly{padding:16px 0}
+  .weekly h3{font-size:1.3rem}
+  .event{grid-template-columns:54px 1fr;gap:14px;padding:14px 0}
+  .event-date{padding:7px 2px}
+  .event-date strong{font-size:1.4rem}
+  .event-date span{font-size:.72rem}
+  .event h3{font-size:1.05rem}
+  .event-info{font-size:.88rem}
+  .events-layout{gap:0}
+  .calendar-panel:not(.is-open){background:none;border:0;padding:0}
+  .calendar-panel:not(.is-open)>:not(.cal-toggle){display:none}
+  .cal-toggle{width:100%;margin-top:18px;background:transparent;color:#fff;border-color:#555}
+  .cal-toggle:hover{background:#222;border-color:#fff}
+  .calendar-panel.is-open{margin-top:18px}
+  .calendar-panel.is-open .cal-toggle{margin:0 0 14px}
+
+  /* Boutique : trois rayons en lignes, même gabarit */
+  .shop-grid{gap:12px}
+  .rayon-cartes,.rayon-mangas,.rayon-figurines{display:grid;grid-template-columns:104px 1fr;grid-column:auto;border:0;align-items:stretch;min-height:136px}
+  .rayon-cartes img,.rayon-mangas img,.rayon-figurines img{order:0;width:100%;height:100%;min-height:0;aspect-ratio:auto;object-fit:cover}
+  .rayon-mangas{background:var(--soft)}
+  .rayon-cartes .rayon-body,.rayon-mangas .rayon-body,.rayon-figurines .rayon-body{padding:14px 16px;align-self:center}
+  .rayon-num,.rayon-tags{display:none}
+  .rayon h3{font-size:1.15rem}
+  .rayon-body p:not(.rayon-num){font-size:.86rem;line-height:1.4;margin-top:4px}
+  .rayon .text-link{margin-top:6px;font-size:.88rem;white-space:normal}
+  .more-button{margin-top:16px;width:100%}
+  .shop-more{margin-top:16px}
+  .other-list li{padding:10px 0}
+
+  /* À recevoir */
+  .preorder-how{margin-top:22px;padding-top:18px;gap:16px;align-items:stretch}
+  .preorder-how ol{gap:10px}
+  .preorder-how strong{font-size:.95rem}
+  .preorder-how span{font-size:.85rem}
+  .preorder-how .button{width:100%}
+
+  /* Rachat : le chiffre à côté de sa phrase */
+  .buy-top{gap:16px}
+  .buy-intro{font-size:.98rem;margin-top:10px}
+  .buy-figure{grid-template-columns:auto 1fr;align-items:center;gap:14px;justify-items:start}
+  .buy-figure strong{font-size:4.2rem}
+  .buy-figure span{margin-top:0;font-size:.98rem}
+  .buy-actions{margin:22px 0}
+  .buy-actions li,.buy-actions li+li{padding:12px 0}
+  .buy-actions strong{font-size:1.05rem}
+  .buy-actions span{font-size:.88rem}
+  .buy-bottom{gap:22px}
+  .steps li{grid-template-columns:40px 1fr;padding:12px 0}
+  .steps li::before{width:30px;height:30px;font-size:.9rem}
+  .steps strong{font-size:1rem}
+  .steps span{font-size:.88rem}
+  .checklist{padding:18px}
+  .checklist h3{font-size:1rem;margin-bottom:10px}
+  .checklist ul{grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px}
+  .checklist li{padding:7px 4px;font-size:.84rem;text-align:center}
+  .checklist .button{width:100%}
+
+  /* À propos : trois photos sur une ligne */
+  .about-layout{gap:22px}
+  .about-photos{grid-template-columns:repeat(3,1fr);grid-template-rows:auto;gap:8px}
+  .about-main{grid-row:auto}
+  .about-photos img,.about-main{aspect-ratio:3/4;height:auto}
+  .about-text>p{font-size:.98rem;margin-top:12px}
+  .about-list{grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:20px}
+  .about-list span{font-size:.85rem}
+  .partners{margin-top:22px}
+
+  /* Infos pratiques : formulaire replié derrière un bouton */
+  .infos-layout{gap:12px}
+  .infos-card{padding:20px}
+  .phone{font-size:1.6rem}
+  .infos-card address{margin:12px 0;font-size:.98rem}
+  .hours th,.hours td{padding:7px 0;font-size:.92rem}
+  .map-area{min-height:250px;display:flex;align-items:flex-end;padding:12px}
+  .map-placeholder{position:relative;left:auto;right:auto;bottom:auto;width:100%;padding:16px;gap:10px}
+  .map-placeholder .actions{gap:10px}
+  .map-placeholder .button{flex:1 1 auto;padding-inline:14px}
+  .contact-panel{padding:20px}
+  .contact-panel>h3{font-size:1.2rem}
+  .contact-how{font-size:.92rem}
+  .contact-panel:not(.is-open) #contact-js{display:none}
+  .contact-toggle{width:100%;margin-top:14px}
+  .contact-panel.is-open .contact-toggle{display:none}
+  .suggest{font-size:.86rem;padding:12px 14px}
+
+  /* À bientôt : texte et Goku côte à côte */
+  .farewell-inner{grid-template-columns:1.15fr .85fr;gap:8px;align-items:stretch;min-height:0}
+  .farewell-text{padding:36px 0;gap:12px;align-content:center}
+  .farewell h2{font-size:2rem}
+  .farewell p{font-size:.9rem}
+  .farewell .button{padding:10px 12px;min-height:44px;font-size:.88rem}
+  .farewell-visual{height:auto;min-height:290px;margin-top:0}
+  .farewell-char{height:270px}
+  .farewell-visual .sun{width:150px;top:44%}
+
+  /* Pied de page et barre d'appel */
+  .footer{padding-top:36px}
+  .footer-inner{gap:20px 24px}
+  .footer-logo{width:96px;margin-bottom:10px}
+  .footer-inner>div>a{padding:7px 0;font-size:.92rem}
+  .footer-bottom{margin-top:24px}
+  .callbar{padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+  .callbar .button{min-height:44px;padding:8px 12px}
+}
+@media (max-width:359px){
+  .farewell .button{font-size:.8rem;padding:10px 8px}
+  .hero-info>div{grid-template-columns:58px 1fr}
+  .hero-info dd{font-size:.86rem}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

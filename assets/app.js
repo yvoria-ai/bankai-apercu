@@ -184,13 +184,21 @@
     list.replaceChildren(...nodes);
     if(preorders.length>6){const b=make('button','text-link news-all','Voir toutes les précommandes');b.type='button';b.addEventListener('click',()=>{row.classList.add('show-all');b.remove()});list.append(b)}
   }
-  function prefill(subject,message){$('subject').value=subject;if(!$('message').value||$('message').dataset.auto==='1'){$('message').value=message;$('message').dataset.auto='1'}}
+  function prefill(subject,message){$('contact').classList.add('is-open');$('subject').value=subject;if(!$('message').value||$('message').dataset.auto==='1'){$('message').value=message;$('message').dataset.auto='1'}}
   // Rayons : les trois principaux visibles, les autres derrière un bouton.
   $('shop-toggle').addEventListener('click',()=>{
     const b=$('shop-toggle'),open=b.getAttribute('aria-expanded')!=='true';
     $('shop-more').hidden=!open;b.setAttribute('aria-expanded',String(open));b.textContent=open?'Masquer les autres rayons':'Découvrir les autres rayons';
   });
   document.querySelectorAll('[data-subject]').forEach(a=>a.addEventListener('click',()=>prefill(a.dataset.subject,'')));
+  // Téléphone : le calendrier du mois et le formulaire se replient derrière un bouton (masqué au bureau, rien n'y change).
+  function phoneFold(panel,label,openLabel,cls){
+    const b=make('button','button phone-only '+cls,label);b.type='button';b.setAttribute('aria-expanded','false');
+    b.addEventListener('click',()=>{const open=!panel.classList.contains('is-open');panel.classList.toggle('is-open',open);b.setAttribute('aria-expanded',String(open));b.textContent=open?openLabel:label});
+    return b;
+  }
+  $('calendar-panel').prepend(phoneFold($('calendar-panel'),'Voir le calendrier du mois','Masquer le calendrier','cal-toggle'));
+  $('contact-how').after(phoneFold($('contact'),'Écrire ma demande','Masquer le formulaire','contact-toggle'));
   renderScene();renderClosing();renderNews();renderPreorders();
   // Partenaires : rien n'apparaît sans confirmation ; « Partenaire officiel » seulement si official vaut true.
   const pcfg=source.partners||{};
