@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; frame-src https://maps.google.com https://www.google.com">
+  <meta name="description" content="Bankai Adventures, boutique de mangas, cartes à collectionner et figurines à Yverdon-les-Bains. Nouveautés, précommandes, rachat de cartes, événements chaque semaine.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Bankai Adventures · Mangas, cartes et figurines à Yverdon-les-Bains</title>
+  <link rel="icon" href="assets/logo-noir.png">
+  <link rel="preload" as="image" href="assets/photos/banniere.webp" media="(min-width: 700px)">
+  <link rel="preload" as="image" href="assets/photos/banniere-mobile.webp" media="(max-width: 699px)">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/data.js" defer></script>
+  <script src="assets/demo.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  <header class="header" id="haut">
+    <div class="container header-inner">
+      <a class="brand" href="#accueil" aria-label="Bankai Adventures, accueil"><img src="assets/logo-noir.png" alt="Bankai Adventures" width="480" height="298"></a>
+      <nav id="nav" aria-label="Navigation principale">
+        <a href="#nouveautes">Nouveautés</a>
+        <a href="#calendrier">Calendrier</a>
+        <a href="#boutique">Boutique</a>
+        <a href="#a-recevoir">À recevoir</a>
+        <a href="#rachat">Rachat de cartes</a>
+        <a href="#a-propos">À propos</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="button header-call" href="tel:+41244380188">Appeler</a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" hidden><span class="menu-bars" aria-hidden="true"></span><span class="sr">Menu</span></button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <picture class="banner">
+        <source media="(max-width: 699px)" srcset="assets/photos/banniere-mobile.webp" width="900" height="473">
+        <img src="assets/photos/banniere.webp" alt="Le mur de figurines de la boutique Bankai Adventures" width="1920" height="600" fetchpriority="high">
+      </picture>
+      <div class="container hero-body">
+        <p class="status" id="opening-status"><span class="open-dot" aria-hidden="true"></span><span id="opening-text">Horaires de la boutique</span></p>
+        <h1 id="hero-title">Mangas, cartes et figurines à Yverdon&#8209;les&#8209;Bains.</h1>
+        <div class="hero-side">
+          <p class="lead">Nouveautés chaque semaine, précommandes, rachat de cartes et événements en boutique.</p>
+          <div class="actions">
+            <a class="button" href="tel:+41244380188">Appeler la boutique</a>
+            <a class="text-link" href="#nouveautes">Voir les nouveautés <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="nouveautes" aria-labelledby="news-title">
+      <div class="container">
+        <div class="section-head">
+          <div><h2 id="news-title">Nouveautés</h2><p>Arrivés cette semaine en boutique.</p></div>
+          <button class="more-link" id="news-more" type="button" aria-controls="news-list" aria-expanded="false" hidden>Voir plus</button>
+        </div>
+        <div id="news-list" class="news-list">
+          <div class="empty"><h3>Les prochains arrivages seront affichés ici.</h3><p>Vous cherchez un titre précis ? Appelez la boutique, nous vérifions pour vous.</p><a class="button button-dark" href="tel:+41244380188">Appeler la boutique</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="calendrier" aria-labelledby="events-title">
+      <div class="container">
+        <div class="section-head">
+          <div><h2 id="events-title">Calendrier</h2><p>Tournois, jeux de rôle, karaoké et ateliers.</p></div>
+        </div>
+        <div class="events-layout">
+          <div class="agenda">
+            <div id="weekly"></div>
+            <div id="next-event" class="next-event"><h3>Prochaines dates</h3><p>Les dates seront affichées dès leur confirmation.</p></div>
+            <ol id="event-list" class="event-list"></ol>
+          </div>
+          <div class="calendar-panel">
+            <div class="calendar-nav" id="calendar-nav" hidden><button type="button" id="prev-month" aria-label="Mois précédent">‹</button><h3 id="month-title" aria-live="polite"></h3><button type="button" id="next-month" aria-label="Mois suivant">›</button></div>
+            <div id="calendar-grid"></div>
+            <div class="calendar-bottom" id="calendar-bottom" hidden><button class="plain-button" id="today-month" type="button">Aujourd’hui</button><span><span class="calendar-key" aria-hidden="true"></span> Événement</span></div>
+            <p id="event-status" class="event-status" role="status">Aucune date annoncée pour le moment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="boutique" aria-labelledby="shop-title">
+      <div class="container">
+        <div class="section-head">
+          <div><h2 id="shop-title">La boutique</h2><p>Trois rayons principaux, et bien plus sur place.</p></div>
+        </div>
+        <div class="shop-grid">
+          <a class="shop-tile" href="#contact" data-subject="Disponibilité d’un produit" data-hint="Je cherche un manga : "><img src="assets/photos/lecture.webp" alt="" width="800" height="1000" loading="lazy"><span class="shop-name">Mangas</span><span class="shop-text">Séries en cours, intégrales et nouveautés.</span></a>
+          <a class="shop-tile" href="#rachat"><img src="assets/photos/cartes.webp" alt="" width="800" height="1000" loading="lazy"><span class="shop-name">Cartes à collectionner</span><span class="shop-text">Paquets, coffrets, cartes à l’unité et rachat.</span></a>
+          <a class="shop-tile" href="#contact" data-subject="Disponibilité d’un produit" data-hint="Je cherche une figurine : "><img src="assets/photos/figurines.webp" alt="" width="800" height="1000" loading="lazy"><span class="shop-name">Figurines</span><span class="shop-text">Pièces de collection et précommandes.</span></a>
+        </div>
+        <div class="shop-more" id="shop-more" hidden>
+          <a class="shop-row" href="#calendrier"><img src="assets/photos/jeu-de-role.webp" alt="" width="800" height="1000" loading="lazy"><span><strong>Jeux de rôle et de société</strong><span>Parties en boutique, sur inscription.</span></span></a>
+          <a class="shop-row" href="#a-propos"><img src="assets/photos/bubble-tea.webp" alt="" width="800" height="1000" loading="lazy"><span><strong>Bubble tea et coin lecture</strong><span>Une pause entre deux tomes.</span></span></a>
+          <p class="shop-note">La boutique en ligne arrive bientôt. En attendant, réservez par téléphone.</p>
+        </div>
+        <button class="button button-light more-button" id="shop-toggle" type="button" aria-controls="shop-more" aria-expanded="false">Découvrir plus</button>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="a-recevoir" aria-labelledby="pre-title">
+      <div class="container">
+        <div class="section-head">
+          <div><h2 id="pre-title">À recevoir</h2><p>Précommandes Bandai : réservez votre exemplaire avant l’arrivée.</p></div>
+          <a class="text-link" href="tel:+41244380188">Réserver par téléphone</a>
+        </div>
+        <ul id="preorder-list" class="preorder-list">
+          <li class="empty"><h3>Les prochaines précommandes seront affichées ici.</h3><p>Une figurine ou un coffret en tête ? Appelez-nous, nous la réservons pour vous.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="rachat" aria-labelledby="buy-title">
+      <div class="container buy-layout">
+        <div>
+          <h2 id="buy-title">Rachat et vente de cartes à l’unité.</h2>
+          <p class="buy-figure"><strong>70 %</strong><span>de la cote Cardmarket, payés en boutique.</span></p>
+          <a class="button" href="tel:+41244380188">Faire estimer mes cartes</a>
+        </div>
+        <ol class="steps">
+          <li><strong>Vous appelez</strong><span>Dites-nous quelles cartes vous souhaitez vendre.</span></li>
+          <li><strong>Vous passez en boutique</strong><span>Nous vérifions l’état et la cote de chaque carte.</span></li>
+          <li><strong>Vous êtes payé</strong><span>Sur place, au prix annoncé.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="a-propos" aria-labelledby="about-title">
+      <div class="container about-layout">
+        <figure class="about-photo"><img src="assets/photos/vitrine.webp" alt="La porte vitrée de la boutique, avec le logo Bankai" width="1000" height="1250" loading="lazy"></figure>
+        <div>
+          <h2 id="about-title">Plus qu’une boutique.</h2>
+          <p>Bankai Adventures est le lieu des passionnés de mangas et de culture japonaise à Yverdon-les-Bains. On y trouve ses séries, on y joue, on y rencontre d’autres fans.</p>
+          <ul class="about-list">
+            <li><strong>Tournois de cartes</strong><span>Tous niveaux, dans une ambiance conviviale.</span></li>
+            <li><strong>Jeux de rôle et ateliers</strong><span>Des parties en petit groupe, encadrées.</span></li>
+            <li><strong>Soirées karaoké</strong><span>Génériques d’animés et chansons japonaises.</span></li>
+            <li><strong>Bubble tea</strong><span>À déguster sur place, au coin lecture.</span></li>
+          </ul>
+          <p class="partners" id="partners" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="visite" aria-labelledby="visit-title">
+      <div class="container location-layout">
+        <div class="location-details">
+          <h2 id="visit-title">Horaires et accès</h2>
+          <address>Rue des Remparts 11<br>1400 Yverdon-les-Bains</address>
+          <table class="hours"><caption class="sr">Horaires d’ouverture de Bankai Adventures</caption><tbody>
+            <tr data-day="1"><th scope="row">Lundi</th><td>Fermé</td></tr>
+            <tr data-day="2"><th scope="row">Mardi</th><td>13 h 30 – 18 h 30</td></tr>
+            <tr data-day="3"><th scope="row">Mercredi</th><td>13 h 30 – 18 h 30</td></tr>
+            <tr data-day="4"><th scope="row">Jeudi</th><td>13 h 30 – 18 h 30</td></tr>
+            <tr data-day="5"><th scope="row">Vendredi</th><td>13 h 30 – 18 h 30</td></tr>
+            <tr data-day="6"><th scope="row">Samedi</th><td>10 h 30 – 18 h 30</td></tr>
+            <tr data-day="0"><th scope="row">Dimanche</th><td>Fermé</td></tr>
+          </tbody></table>
+          <p class="caption">Horaires spéciaux les jours fériés : appelez avant de passer.</p>
+          <div class="actions"><a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rue+des+Remparts+11%2C+1400+Yverdon-les-Bains" target="_blank" rel="noopener noreferrer">Itinéraire</a><a class="button button-light" href="tel:+41244380188">+41 24 438 01 88</a></div>
+        </div>
+        <div class="map-area" id="map-area">
+          <div class="map-placeholder" id="map-placeholder"><p><strong>Rue des Remparts 11</strong><br>Vieille ville d’Yverdon-les-Bains</p><button class="button button-dark" id="load-map" type="button" hidden aria-controls="map-frame">Afficher la carte</button><p class="caption">La carte Google se charge seulement à votre demande.</p></div>
+          <div id="map-frame" tabindex="-1" role="region" aria-label="Carte de la boutique" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-layout">
+        <div>
+          <h2 id="contact-title">Nous contacter</h2>
+          <p>Un produit à réserver, des cartes à faire estimer, une question sur un événement ? Le plus rapide reste de nous appeler pendant les heures d’ouverture.</p>
+          <a class="phone" href="tel:+41244380188">+41 24 438 01 88</a>
+          <p class="caption">Une idée pour améliorer la boutique ? Choisissez « Suggestion » dans le formulaire : chaque idée est lue.</p>
+        </div>
+        <div class="contact-panel" id="contact-panel" hidden>
+          <form id="contact-form" method="post" autocomplete="on" novalidate>
+            <div class="field-row">
+              <div><label for="name">Votre prénom</label><input id="name" autocomplete="given-name" maxlength="80"></div>
+              <div><label for="reply">Téléphone ou e-mail</label><input id="reply" autocomplete="tel" maxlength="120"></div>
+            </div>
+            <label for="subject">Sujet</label>
+            <select id="subject"><option>Disponibilité d’un produit</option><option>Précommande</option><option>Rachat de cartes</option><option>Événement</option><option>Suggestion</option><option>Autre question</option></select>
+            <label for="message">Votre demande</label>
+            <textarea id="message" rows="4" maxlength="1000" required placeholder="Ex. Je cherche le tome 12 d’une série."></textarea>
+            <button class="button button-dark" type="submit" id="contact-submit">Préparer ma demande</button>
+          </form>
+          <div id="contact-result" hidden><label for="prepared">Votre demande, prête pour l’appel</label><textarea id="prepared" rows="5" readonly></textarea><div class="actions"><a href="tel:+41244380188" class="button">Appeler Bankai</a><button type="button" class="button button-light" id="copy-notes">Copier</button></div></div>
+          <p id="contact-status" class="contact-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="farewell" aria-labelledby="bye-title">
+      <img class="farewell-art" id="farewell-art" src="assets/photos/a-bientot.webp" alt="" width="1600" height="900" loading="lazy">
+      <div class="container farewell-inner">
+        <h2 id="bye-title">À bientôt chez Bankai.</h2>
+        <p>Rue des Remparts 11, Yverdon-les-Bains. Du mardi au samedi.</p>
+        <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rue+des+Remparts+11%2C+1400+Yverdon-les-Bains" target="_blank" rel="noopener noreferrer">Venir à la boutique</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container footer-inner">
+    <div><img class="footer-logo" src="assets/logo-blanc.png" alt="Bankai Adventures" width="480" height="298" loading="lazy"><p>Rue des Remparts 11<br>1400 Yverdon-les-Bains<br><a href="tel:+41244380188">+41 24 438 01 88</a></p></div>
+    <div><h2>La boutique</h2><a href="#nouveautes">Nouveautés</a><a href="#a-recevoir">À recevoir</a><a href="#rachat">Rachat de cartes</a><a href="#calendrier">Calendrier</a></div>
+    <div><h2>Informations</h2><a href="#visite">Horaires et accès</a><a href="#a-propos">À propos</a><a href="#contact">Contact</a><a href="confidentialite.html">Confidentialité et mentions</a></div>
+  </div><div class="container footer-bottom"><span>Bankai Adventures Sàrl</span><a href="#haut">Retour en haut</a></div></footer>
+
+  <div class="callbar" id="callbar"><a href="tel:+41244380188" class="button">Appeler</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Rue+des+Remparts+11%2C+1400+Yverdon-les-Bains" class="button button-light" target="_blank" rel="noopener noreferrer">Itinéraire</a></div>
+</body>
+</html>
