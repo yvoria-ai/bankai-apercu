@@ -28,5 +28,4 @@
     { date: iso(16), time: '14:00', title: 'Après-midi jeux de rôle', game: 'Jeu de rôle', registration: 'Places limitées, sur inscription' },
     { date: iso(23), time: '14:00', title: 'Tournoi de cartes', game: 'Cartes à collectionner', registration: 'Inscription par téléphone' }
   ];
-  d.partners = { confirmed: true, items: [{ name: 'Cardmaniac' }, { name: 'Redline' }], pending: true };
 })();

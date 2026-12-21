@@ -200,20 +200,6 @@
   $('calendar-panel').prepend(phoneFold($('calendar-panel'),'Voir le calendrier du mois','Masquer le calendrier','cal-toggle'));
   $('contact-how').after(phoneFold($('contact'),'Écrire ma demande','Masquer le formulaire','contact-toggle'));
   renderScene();renderClosing();renderNews();renderPreorders();
-  // Partenaires : rien n'apparaît sans confirmation ; « Partenaire officiel » seulement si official vaut true.
-  const pcfg=source.partners||{};
-  const partners=(pcfg.confirmed===true&&Array.isArray(pcfg.items)?pcfg.items:[]).filter(p=>p&&str(p.name));
-  if(partners.length){
-    const box=$('partners'),official=partners.every(p=>p.official===true);
-    box.append(make('p','partners-label',official?'Partenaire officiel Bankai':(pcfg.pending?'Partenariat en préparation':'Partenaires')));
-    const row=make('div','partners-row');
-    partners.forEach((p,i)=>{
-      if(i)row.append(make('span','partners-x','×'));
-      if(validImage(p.logo)){const img=make('img');img.src='assets/visuels/'+p.logo;img.alt=p.name;img.loading='lazy';row.append(img)}
-      else row.append(make('span','partner-name',p.name));
-    });
-    box.append(row);if(isDemo)box.append(demoFlag());box.hidden=false;
-  }
   // Calendrier : horloge suisse, dates exclusivement issues de data.js.
   let lastNext=null;
   function renderAgenda(){

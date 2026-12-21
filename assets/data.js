@@ -16,8 +16,6 @@
  * ÉVÉNEMENTS (events) : {date: "AAAA-MM-JJ", time: "HH:MM", title, game: "jeu ou univers", description, registration: "modalité d'inscription"}
  * RENDEZ-VOUS FIXE (weekly) : {weekday: 1 à 7 (3 = mercredi), time: "HH:MM" (facultatif), title, description}
  *   À remplir seulement quand Bankai a confirmé le nom, le jour et l'horaire.
- * PARTENAIRES (partners) : {name, logo: "fichier dans assets/visuels/", official: true|false}
- *   Rien n'est affiché tant que confirmed n'est pas true ; la mention « Partenaire officiel » exige official: true.
  * HORAIRES EXCEPTIONNELS (hours.closed) : dates de fermeture hors horaires habituels, ex. ["2026-12-25", "2027-01-01"].
  * CONTACT : email vide = le formulaire prépare la demande pour l'appel (rien n'est envoyé) ;
  *   email rempli = la demande s'ouvre dans la messagerie du visiteur, adressée à Bankai.
@@ -37,6 +35,5 @@ window.BANKAI_DATA = {
   preorders: [],
   events: [],
   weekly: [],
-  partners: { confirmed: false, items: [] },
   contact: { email: '' }
 };

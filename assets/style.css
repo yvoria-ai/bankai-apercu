@@ -247,12 +247,6 @@ h3{font-size:1.15rem;letter-spacing:-.01em}
 .about-list li{border-top:2px solid var(--ink);padding-top:12px}
 .about-list strong{display:block}
 .about-list span{color:var(--muted);font-size:.94rem}
-.partners{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
-.partners-label{font-size:.85rem;font-weight:700;color:var(--muted);margin-bottom:10px}
-.partners-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.partners-row img{height:40px;width:auto}
-.partner-name{font-size:1.35rem;font-weight:800;letter-spacing:-.02em}
-.partners-x{color:var(--red);font-weight:800;font-size:1.2rem}
 
 /* 8. Infos pratiques et contact */
 .infos-layout{display:grid;grid-template-columns:1fr 1.25fr;gap:22px}
@@ -566,7 +560,6 @@ h3{font-size:1.15rem;letter-spacing:-.01em}
   .about-text>p{font-size:.98rem;margin-top:12px}
   .about-list{grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:20px}
   .about-list span{font-size:.85rem}
-  .partners{margin-top:22px}
 
   /* Infos pratiques : formulaire replié derrière un bouton */
   .infos-layout{gap:12px}
