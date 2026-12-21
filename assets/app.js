@@ -64,7 +64,6 @@
       if(isToday) tr.setAttribute('aria-current','date');else tr.removeAttribute('aria-current');
     });
   }
-  if(isDemo) $('demo-note').hidden=false;
   // Menu : sans JS, tous les liens restent visibles.
   const nav=$('nav'),toggle=$('menu-toggle'),mobile=matchMedia('(max-width:1023px)');
   function menu(open,returnFocus=false){

@@ -33,7 +33,6 @@ h3{font-size:1.15rem;letter-spacing:-.01em}
 .section-head p{color:var(--muted);margin-top:8px;font-size:1.05rem;max-width:56ch}
 .section-dark .section-head p{color:var(--muted-dark)}
 .caption{font-size:.86rem;color:var(--muted);margin-top:10px}
-.demo-note{background:#fff7d6;color:#5b4a00;font-size:.85rem;text-align:center;padding:8px 16px;margin:0}
 .demo-flag{display:inline-block;font-size:.7rem;font-weight:700;color:var(--muted);border:1px dashed #b9b5b0;padding:0 6px;border-radius:3px;margin-left:8px;vertical-align:middle;letter-spacing:0;line-height:1.6}
 .section-dark .demo-flag{color:#bbb;border-color:#666}
 
