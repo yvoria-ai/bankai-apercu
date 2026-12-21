@@ -84,13 +84,14 @@ h3{font-size:1.15rem;letter-spacing:-.01em}
 .scene-slot strong{font-size:1rem}
 .scene-slot span{font-size:.82rem;color:var(--muted)}
 .scene-slot em{font-style:normal;font-size:.72rem;color:var(--red);font-weight:700;margin-top:4px}
-.hero-body{padding:clamp(28px,3.6vw,44px) 0 clamp(36px,4vw,56px);display:grid;grid-template-columns:1.3fr 1fr;gap:12px 64px;align-items:end}
-.status{display:inline-flex;align-items:center;gap:10px;font-size:.92rem;font-weight:600;color:var(--muted);margin-bottom:16px}
+.hero-body{padding:22px 0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px 40px}
+#nouveautes{padding-top:clamp(28px,3.5vw,48px)}
+.hero h1{font-size:clamp(1.35rem,2.1vw,1.8rem);letter-spacing:-.025em;line-height:1.2}
+.hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin-top:8px;font-size:.92rem;color:var(--muted)}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:600}
 .open-dot{width:9px;height:9px;border-radius:50%;background:#b9b5b0;flex:none}
 .open-dot.is-open{background:#1f9d55;box-shadow:0 0 0 4px rgba(31,157,85,.15)}
-.hero h1{font-size:clamp(2rem,4.1vw,3.5rem);max-width:17ch;letter-spacing:-.035em}
-.lead{font-size:clamp(1.02rem,1.4vw,1.18rem);color:var(--muted);max-width:46ch}
-.hero-address{font-weight:700;margin:14px 0 22px}
+.hero-call{flex:none}
 
 /* 2. Nouveautés */
 .news-list.has-products{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 22px}
@@ -323,7 +324,6 @@ h3{font-size:1.15rem;letter-spacing:-.01em}
   .header nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 28px 18px;margin:0;box-shadow:0 12px 24px rgba(0,0,0,.08)}
   .header nav a{font-size:1.08rem;padding:13px 0;border-bottom:1px solid var(--line)}
   .header nav.is-closed{display:none}
-  .hero-body{grid-template-columns:1fr}
   .news-list.has-products{grid-template-columns:repeat(2,1fr)}
   .events-layout{grid-template-columns:1fr}
   .calendar-panel{max-width:520px}
@@ -357,8 +357,8 @@ h3{font-size:1.15rem;letter-spacing:-.01em}
   .scene-slot strong{font-size:.78rem}
   .scene-slot span{display:none}
   .scene-slot em{font-size:.62rem}
-  .hero h1{font-size:clamp(1.8rem,7.6vw,2.4rem)}
-  .hero-address{margin:12px 0 18px}
+  .hero-body{flex-direction:column;align-items:stretch;padding:18px 0 22px}
+  .hero h1{font-size:1.3rem}
   .section-head{flex-wrap:wrap;align-items:flex-start}
   .news-empty{flex-direction:column;align-items:flex-start}
   .news-list.has-products{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;gap:14px;margin-inline:-18px;padding:0 18px 6px;scrollbar-width:none}
