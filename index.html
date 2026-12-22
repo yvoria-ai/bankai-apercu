@@ -14,6 +14,8 @@
   <meta property="og:description" content="Mangas, cartes à collectionner et figurines. Rue des Remparts 11, Yverdon-les-Bains.">
   <meta property="og:image" content="assets/photos/banniere.webp">
   <link rel="icon" href="assets/logo-noir.png">
+  <link rel="preload" href="assets/fonts/dela-gothic-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/zen-kaku-gothic-new-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Bankai Adventures","description":"Boutique de mangas, cartes à collectionner et figurines à Yverdon-les-Bains.","telephone":"+41244380188","address":{"@type":"PostalAddress","streetAddress":"Rue des Remparts 11","postalCode":"1400","addressLocality":"Yverdon-les-Bains","addressRegion":"VD","addressCountry":"CH"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"13:30","closes":"18:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"10:30","closes":"18:30"}]}</script>
   <script src="assets/data.js" defer></script>
@@ -54,12 +56,11 @@
         <div class="scene" id="hero-scene" hidden></div>
         <div class="container hero-overlay">
           <div class="hero-text">
-            <p class="hero-brand">Bankai Adventures</p>
-            <h1 id="hero-title">Votre boutique manga, TCG et figurines à Yverdon&#8209;les&#8209;Bains.</h1>
+            <h1 id="hero-title">Votre boutique manga, TCG et figurines à <span class="nowrap">Yverdon-les-Bains</span>.</h1>
             <dl class="hero-info">
               <div>
                 <dt>Adresse</dt>
-                <dd>Rue des Remparts 11<br>Vieille ville, Yverdon&#8209;les&#8209;Bains</dd>
+                <dd>Rue des Remparts 11<br>Vieille ville, <span class="nowrap">Yverdon-les-Bains</span></dd>
               </div>
               <div>
                 <dt>Horaires</dt>
@@ -76,12 +77,12 @@
     <section class="section" id="nouveautes" aria-labelledby="news-title">
       <div class="container">
         <header class="section-head">
-          <div><h2 id="news-title">Nouveautés</h2><p>Les derniers arrivages en boutique.</p></div>
+          <div><h2 id="news-title">Nouveautés</h2></div>
           <button class="more-link" id="news-more" type="button" aria-controls="news-list" aria-expanded="false" hidden>Tous les arrivages</button>
         </header>
         <div id="news-list" class="news-list">
           <div class="news-empty">
-            <p><strong>Arrivages chaque semaine.</strong> Mangas, cartes et figurines : dites-nous ce que vous cherchez, nous vérifions la disponibilité.</p>
+            <p>Mangas, cartes et figurines : dites-nous ce que vous cherchez, nous vérifions la disponibilité.</p>
             <a class="text-link" href="#contact" data-subject="Disponibilité d’un produit">Demander un article</a>
           </div>
         </div>
@@ -105,7 +106,7 @@
             </div>
           </div>
           <div class="calendar-panel" id="calendar-panel">
-            <div class="calendar-nav" id="calendar-nav" hidden><button type="button" id="prev-month" aria-label="Mois précédent">‹</button><h3 id="month-title" aria-live="polite"></h3><button type="button" id="next-month" aria-label="Mois suivant">›</button></div>
+            <div class="calendar-nav" id="calendar-nav" hidden><button type="button" id="prev-month" aria-label="Mois précédent"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h3 id="month-title" aria-live="polite"></h3><button type="button" id="next-month" aria-label="Mois suivant"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
             <div id="calendar-grid"></div>
             <div class="calendar-bottom" id="calendar-bottom" hidden><button class="plain-button" id="today-month" type="button">Aujourd’hui</button><span><span class="calendar-key" aria-hidden="true"></span> Événement</span></div>
             <p id="event-status" class="event-status" role="status"></p>
@@ -118,32 +119,28 @@
     <section class="section" id="boutique" aria-labelledby="shop-title">
       <div class="container">
         <header class="section-head">
-          <div><h2 id="shop-title">La boutique</h2><p>Trois rayons principaux, et bien plus sur place.</p></div>
+          <div><h2 id="shop-title">La boutique</h2></div>
         </header>
         <div class="shop-grid">
           <article class="rayon rayon-cartes">
             <img src="assets/photos/cartes.webp" alt="Partie de cartes à collectionner dans la boutique" width="800" height="1000" loading="lazy">
             <div class="rayon-body">
-              <p class="rayon-num">01</p>
               <h3>Cartes à collectionner</h3>
               <p>Boosters, coffrets et cartes à l’unité. Rachat à 70 % de la cote Cardmarket, tournois en boutique.</p>
-              <ul class="rayon-tags"><li>Cartes à l’unité</li><li>Rachat</li><li>Tournois</li></ul>
               <a class="text-link text-link-light" href="#rachat">Acheter ou vendre des cartes</a>
             </div>
           </article>
           <article class="rayon rayon-mangas">
             <img src="assets/photos/lecture.webp" alt="Lecture d’un manga au coin lecture de la boutique" width="800" height="1000" loading="lazy">
             <div class="rayon-body">
-              <p class="rayon-num">02</p>
               <h3>Mangas</h3>
-              <p>Séries en cours, intégrales et nouveautés de la semaine.</p>
+              <p>Séries en cours, intégrales et dernières sorties.</p>
               <a class="text-link" href="#nouveautes">Voir les nouveautés</a>
             </div>
           </article>
           <article class="rayon rayon-figurines">
             <img src="assets/photos/figurines.webp" alt="Le mur de figurines de la boutique" width="800" height="1000" loading="lazy">
             <div class="rayon-body">
-              <p class="rayon-num">03</p>
               <h3>Figurines</h3>
               <p>Pièces de collection exposées en boutique et précommandes Bandai.</p>
               <a class="text-link" href="#precommandes">Voir les précommandes</a>
@@ -173,11 +170,7 @@
         </header>
         <div id="preorder-list" class="preorder-list"></div>
         <div class="preorder-how">
-          <ol>
-            <li><strong>Vous repérez une sortie</strong><span>Sur cette page ou en boutique.</span></li>
-            <li><strong>Vous la réservez</strong><span>Par téléphone ou sur place.</span></li>
-            <li><strong>Vous la récupérez</strong><span>Dès son arrivée à Yverdon.</span></li>
-          </ol>
+          <p>Réservation par téléphone ou sur place. Vous récupérez votre exemplaire dès son arrivée à Yverdon.</p>
           <a class="button" href="tel:+41244380188">Réserver par téléphone</a>
         </div>
       </div>
@@ -187,17 +180,9 @@
     <section class="section section-dark" id="rachat" aria-labelledby="buy-title">
       <div class="container">
         <div class="buy-top">
-          <div>
-            <h2 id="buy-title">Rachat et vente de cartes à l’unité</h2>
-            <p class="buy-intro">Vendez vos cartes, faites-les estimer, ou trouvez celle qui manque à votre collection.</p>
-          </div>
-          <p class="buy-figure"><strong>70 %</strong><span>de la cote Cardmarket, payés en boutique.</span></p>
+          <h2 id="buy-title">Vos cartes rachetées à <span class="accent">70&nbsp;%</span> de la cote Cardmarket.</h2>
+          <p class="buy-intro">Payé en boutique. Vous pouvez aussi faire estimer vos cartes, ou trouver celle qui manque à votre collection : nous vendons aussi à l’unité.</p>
         </div>
-        <ul class="buy-actions">
-          <li><strong>Vendre vos cartes</strong><span>Rachat à 70 % de la cote Cardmarket.</span></li>
-          <li><strong>Faire estimer</strong><span>Cote et état vérifiés avec vous.</span></li>
-          <li><strong>Acheter à l’unité</strong><span>Demandez la carte que vous cherchez.</span></li>
-        </ul>
         <div class="buy-bottom">
           <ol class="steps">
             <li><strong>Vous contactez la boutique</strong><span>Dites-nous quelles cartes vous souhaitez vendre ou trouver.</span></li>
@@ -205,8 +190,8 @@
             <li><strong>Règlement en boutique</strong><span>Selon les conditions annoncées.</span></li>
           </ol>
           <div class="checklist">
-            <h3>Ce que nous vérifions sur chaque carte</h3>
-            <ul><li>Nom</li><li>Extension</li><li>Version</li><li>Rareté</li><li>Langue</li><li>État</li></ul>
+            <h3>Ce que nous vérifions</h3>
+            <p>Le nom, l’extension, la version, la rareté, la langue et l’état de la carte.</p>
             <a class="button" href="tel:+41244380188">Faire estimer mes cartes</a>
           </div>
         </div>
@@ -222,8 +207,8 @@
           <img src="assets/photos/jeu-de-role.webp" alt="Dés sur un tapis de jeu de rôle" width="800" height="1000" loading="lazy">
         </div>
         <div class="about-text">
-          <h2 id="about-title">Plus qu’une boutique.</h2>
-          <p>Bankai Adventures est un lieu de rencontre pour les passionnés de mangas et de culture japonaise à Yverdon&#8209;les&#8209;Bains. On y trouve ses séries, on y joue, on y retrouve d’autres fans.</p>
+          <h2 id="about-title">Un lieu de rencontre.</h2>
+          <p>Bankai Adventures réunit les passionnés de mangas et de culture japonaise à <span class="nowrap">Yverdon-les-Bains</span>. On y trouve ses séries, on y joue, on y croise d’autres fans.</p>
           <ul class="about-list">
             <li><strong>Tournois</strong><span>Cartes à collectionner, tous niveaux.</span></li>
             <li><strong>Jeux de rôle et ateliers</strong><span>En petit groupe, encadrés.</span></li>
@@ -246,11 +231,11 @@
             <address>Bankai Adventures<br>Rue des Remparts 11<br>1400 Yverdon-les-Bains</address>
             <table class="hours"><caption class="sr">Horaires d’ouverture</caption><tbody>
               <tr data-day="1"><th scope="row">Lundi</th><td>Fermé</td></tr>
-              <tr data-day="2"><th scope="row">Mardi</th><td>13 h 30 – 18 h 30</td></tr>
-              <tr data-day="3"><th scope="row">Mercredi</th><td>13 h 30 – 18 h 30</td></tr>
-              <tr data-day="4"><th scope="row">Jeudi</th><td>13 h 30 – 18 h 30</td></tr>
-              <tr data-day="5"><th scope="row">Vendredi</th><td>13 h 30 – 18 h 30</td></tr>
-              <tr data-day="6"><th scope="row">Samedi</th><td>10 h 30 – 18 h 30</td></tr>
+              <tr data-day="2"><th scope="row">Mardi</th><td>13 h 30 à 18 h 30</td></tr>
+              <tr data-day="3"><th scope="row">Mercredi</th><td>13 h 30 à 18 h 30</td></tr>
+              <tr data-day="4"><th scope="row">Jeudi</th><td>13 h 30 à 18 h 30</td></tr>
+              <tr data-day="5"><th scope="row">Vendredi</th><td>13 h 30 à 18 h 30</td></tr>
+              <tr data-day="6"><th scope="row">Samedi</th><td>10 h 30 à 18 h 30</td></tr>
               <tr data-day="0"><th scope="row">Dimanche</th><td>Fermé</td></tr>
             </tbody></table>
             <div class="special-hours" id="special-hours" hidden><h3>Horaires spéciaux</h3><ul id="special-list"></ul></div>
@@ -258,7 +243,7 @@
           </div>
           <div class="map-area" id="map-area">
             <div class="map-placeholder" id="map-placeholder">
-              <p><strong>Vieille ville d’Yverdon&#8209;les&#8209;Bains</strong><br>Rue des Remparts 11</p>
+              <p><strong>Vieille ville d’<span class="nowrap">Yverdon-les-Bains</span></strong><br>Rue des Remparts 11</p>
               <div class="actions"><a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rue+des+Remparts+11%2C+1400+Yverdon-les-Bains" target="_blank" rel="noopener noreferrer">Itinéraire</a><button class="button button-light" id="load-map" type="button" hidden aria-controls="map-frame">Afficher la carte</button></div>
               <p class="caption">La carte Google se charge seulement à votre demande.</p>
             </div>
@@ -282,7 +267,7 @@
               <div id="contact-result" hidden><label for="prepared">Votre demande</label><textarea id="prepared" rows="5" readonly></textarea><div class="actions"><a href="tel:+41244380188" class="button">Appeler maintenant</a><button type="button" class="button button-light" id="copy-notes">Copier</button></div></div>
               <p id="contact-status" class="contact-status" role="status"></p>
             </div>
-            <p class="suggest"><strong>Une idée pour améliorer la boutique ?</strong> Choisissez le sujet « Suggestion d’amélioration » : chaque idée est lue.</p>
+            <p class="suggest"><strong>Une idée pour améliorer la boutique ?</strong> Choisissez le sujet « Suggestion d’amélioration ».</p>
           </div>
         </div>
       </div>
@@ -293,7 +278,7 @@
       <div class="container farewell-inner">
         <div class="farewell-text">
           <h2 id="bye-title">À bientôt chez Bankai.</h2>
-          <p>Rue des Remparts 11<br>1400 Yverdon&#8209;les&#8209;Bains<br>Du mardi au samedi</p>
+          <p>Rue des Remparts 11<br>1400 <span class="nowrap">Yverdon-les-Bains</span><br>Du mardi au samedi</p>
           <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rue+des+Remparts+11%2C+1400+Yverdon-les-Bains" target="_blank" rel="noopener noreferrer">Venir à la boutique</a>
         </div>
         <div class="farewell-visual" id="farewell-visual">
